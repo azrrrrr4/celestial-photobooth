@@ -110,10 +110,19 @@
 
     <!-- ==================== HEADER & AD BANNER ATAS ==================== -->
     <header class="w-full bg-white/90 backdrop-blur-md border-b border-zinc-100 sticky top-0 z-30">
-        <!-- Slot Iklan Banner Atas -->
-        <div class="w-full bg-zinc-50 border-b border-zinc-100 py-1.5 px-4 flex items-center justify-center">
-            <div class="w-full max-w-2xl h-10 rounded-lg border border-dashed border-zinc-300 bg-white/60 flex items-center justify-center text-[11px] font-medium text-zinc-400 tracking-wide uppercase">
-                <span>Slot Iklan Banner (728x90 / Mobile 320x50)</span>
+        <!-- Slot Iklan Atas (Adsterra Banner 320x50) - Hanya tampil pada mode Gratis -->
+        <div id="ad-slot-top" class="w-full bg-zinc-50 border-b border-zinc-100 py-1.5 px-4 flex items-center justify-center">
+            <div class="min-h-[50px] min-w-[320px] flex items-center justify-center overflow-hidden">
+                <script>
+                  atOptions = {
+                    'key' : '6ea372bbdacdd5b116097dec7cf2d357',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/6ea372bbdacdd5b116097dec7cf2d357"></script>
             </div>
         </div>
 
@@ -431,10 +440,11 @@
 
     <!-- ==================== FOOTER & AD BANNER BAWAH ==================== -->
     <footer class="w-full bg-white border-t border-zinc-100 mt-6">
-        <!-- Slot Iklan Banner Bawah -->
-        <div class="w-full bg-zinc-50 py-2 px-4 flex items-center justify-center border-b border-zinc-100">
-            <div class="w-full max-w-2xl h-12 rounded-lg border border-dashed border-zinc-300 bg-white/70 flex items-center justify-center text-[11px] font-medium text-zinc-400 tracking-wide uppercase">
-                <span>Slot Iklan Banner Bawah (Responsive Display Ad)</span>
+        <!-- Slot Iklan Bawah (Adsterra Native Banner 2x1) - Hanya tampil pada mode Gratis -->
+        <div id="ad-slot-bottom" class="w-full bg-zinc-50 py-5 px-4 flex items-center justify-center border-b border-zinc-100">
+            <div class="w-full max-w-2xl mx-auto flex flex-col items-center justify-center">
+                <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/c55c72298fb55e28bdfcfc83d69df8db"></script>
+                <div id="container-c55c72298fb55e28bdfcfc83d69df8db"></div>
             </div>
         </div>
         <div class="max-w-3xl mx-auto px-4 py-3 text-center text-[11px] text-zinc-400">
@@ -1990,6 +2000,18 @@
         function activateProState(silent = false) {
             APP_STATE.isPro = true;
             localStorage.setItem('celestial_pro_unlocked', 'true');
+
+            // Sembunyikan kedua slot iklan Adsterra secara otomatis saat mode PRO aktif
+            const adTop = document.getElementById('ad-slot-top');
+            const adBottom = document.getElementById('ad-slot-bottom');
+            if (adTop) {
+                adTop.classList.add('hidden');
+                adTop.innerHTML = '';
+            }
+            if (adBottom) {
+                adBottom.classList.add('hidden');
+                adBottom.innerHTML = '';
+            }
 
             // Update tombol header
             const badgeBtn = document.getElementById('btn-open-pro');
