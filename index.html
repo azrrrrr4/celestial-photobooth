@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Celestial Studios Photobooth — Korean Aesthetic Self-Photo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Poppins, Playfair Display, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js untuk efek suara shutter & countdown -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Poppins"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        cute: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#FAFAFA',
+                            card: '#FFFFFF',
+                            ink: '#18181B',
+                            muted: '#71717A',
+                            pink: '#FBCFE8',
+                            pinkDark: '#F472B6',
+                            lavender: '#E9D5FF',
+                            mint: '#D1FAE5',
+                            cream: '#FEF3C7'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.04)',
+                        'float': '0 20px 40px -10px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #18181B;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Sembunyikan scrollbar horizontal namun tetap bisa di-scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi Flash Layar */
+        @keyframes screenFlash {
+            0% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+        .animate-flash {
+            animation: screenFlash 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animasi Pop Countdown */
+        @keyframes countPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            40% { transform: scale(1.15); opacity: 1; }
+            80% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0; }
+        }
+        .animate-count {
+            animation: countPop 0.95s ease-in-out forwards;
+        }
+
+        /* Real-time CSS Video Filters */
+        .filter-natural { filter: none; }
+        .filter-soft { filter: brightness(1.08) contrast(0.94) saturate(1.08) blur(0.2px); }
+        .filter-korean { filter: brightness(1.12) contrast(1.04) saturate(0.92) hue-rotate(-3deg); }
+        .filter-digicam { filter: contrast(1.18) saturate(1.25) brightness(1.03) sepia(0.12); }
+        .filter-peach { filter: brightness(1.07) saturate(1.15) sepia(0.18) hue-rotate(-8deg); }
+        .filter-bw { filter: grayscale(1) contrast(1.18) brightness(1.04); }
+
+        /* Gaya tombol studio */
+        .btn-studio {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-studio:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-pink-200 selection:text-zinc-900">
+
+    <!-- Screen Flash Overlay -->
+    <div id="flash-overlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-50"></div>
+
+    <!-- Custom Toast / Message Box (Pengganti alert()) -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+    <!-- ==================== HEADER & AD BANNER ATAS ==================== -->
+    <header class="w-full bg-white/90 backdrop-blur-md border-b border-zinc-100 sticky top-0 z-30">
+        <!-- Slot Iklan Banner Atas -->
+        <div class="w-full bg-zinc-50 border-b border-zinc-100 py-1.5 px-4 flex items-center justify-center">
+            <div class="w-full max-w-2xl h-10 rounded-lg border border-dashed border-zinc-300 bg-white/60 flex items-center justify-center text-[11px] font-medium text-zinc-400 tracking-wide uppercase">
+                <span>Slot Iklan Banner (728x90 / Mobile 320x50)</span>
+            </div>
+        </div>
+
+        <!-- Navbar Utama -->
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-pink-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight text-zinc-900 leading-none">
+                        Celestial Studios
+                    </h1>
+                    <p class="text-[11px] text-zinc-400 font-medium mt-0.5">Korean Self-Photobooth</p>
+                </div>
+            </div>
+
+            <!-- Status Pro / Tombol Upgrade -->
+            <button id="btn-open-pro" onclick="openProModal()" class="btn-studio flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-zinc-900 to-zinc-800 text-white shadow-sm hover:shadow">
+                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span id="pro-badge-text">Buka Pro</span>
+            </button>
+        </div>
+
+        <!-- Indikator 3 Langkah -->
+        <div class="max-w-xl mx-auto px-4 pb-3">
+            <div class="flex items-center justify-between bg-zinc-100/80 p-1 rounded-2xl text-[11px] sm:text-xs font-medium">
+                <button onclick="goToStep(1)" id="step-pill-1" class="step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 bg-white text-zinc-900 shadow-sm font-semibold transition-all">
+                    <span class="w-4 h-4 rounded-full bg-zinc-900 text-white text-[10px] flex items-center justify-center">1</span>
+                    <span class="truncate">Layout & Filter</span>
+                </button>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0 mx-0.5"></i>
+                <div id="step-pill-2" class="step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-zinc-500 transition-all">
+                    <span class="w-4 h-4 rounded-full bg-zinc-200 text-zinc-600 text-[10px] flex items-center justify-center">2</span>
+                    <span class="truncate">Mulai Jepret</span>
+                </div>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0 mx-0.5"></i>
+                <div id="step-pill-3" class="step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-zinc-500 transition-all">
+                    <span class="w-4 h-4 rounded-full bg-zinc-200 text-zinc-600 text-[10px] flex items-center justify-center">3</span>
+                    <span class="truncate">Frame & Simpan</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-4 sm:py-6">
+
+        <!-- ==================== VIEW 1 & 2: KAMERA LIVE & JEPRET ==================== -->
+        <section id="view-camera" class="space-y-4">
+            <!-- Kartu Kamera Utama -->
+            <div class="bg-white rounded-3xl p-3 sm:p-4 shadow-soft border border-zinc-100">
+                
+                <!-- Pilihan Mode Tata Letak (Layout) -->
+                <div id="layout-selector-box" class="mb-3">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-xs font-semibold text-zinc-700 flex items-center gap-1.5">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-pink-500"></i>
+                            Pilih Tata Letak Foto
+                        </span>
+                        <span id="pose-counter-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-600 border border-pink-100">
+                            4 Pose
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="selectLayout('strip4')" id="btn-layout-strip4" class="layout-btn btn-studio py-2.5 px-2 rounded-2xl border-2 border-zinc-900 bg-zinc-900 text-white text-xs font-semibold flex flex-col items-center gap-1">
+                            <div class="flex flex-col gap-0.5 w-3.5">
+                                <span class="h-1 bg-current rounded-full"></span>
+                                <span class="h-1 bg-current rounded-full"></span>
+                                <span class="h-1 bg-current rounded-full"></span>
+                                <span class="h-1 bg-current rounded-full"></span>
+                            </div>
+                            <span class="text-[11px] leading-tight text-center">Strip 4 Pose</span>
+                        </button>
+
+                        <button onclick="selectLayout('strip3')" id="btn-layout-strip3" class="layout-btn btn-studio py-2.5 px-2 rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 text-xs font-medium flex flex-col items-center gap-1">
+                            <div class="flex flex-col gap-0.5 w-3.5">
+                                <span class="h-1.5 bg-current rounded-full"></span>
+                                <span class="h-1.5 bg-current rounded-full"></span>
+                                <span class="h-1.5 bg-current rounded-full"></span>
+                            </div>
+                            <span class="text-[11px] leading-tight text-center">Strip 3 Pose</span>
+                        </button>
+
+                        <button onclick="selectLayout('grid2x2')" id="btn-layout-grid2x2" class="layout-btn btn-studio py-2.5 px-2 rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 text-xs font-medium flex flex-col items-center gap-1">
+                            <div class="grid grid-cols-2 gap-0.5 w-4">
+                                <span class="h-1.5 bg-current rounded-[2px]"></span>
+                                <span class="h-1.5 bg-current rounded-[2px]"></span>
+                                <span class="h-1.5 bg-current rounded-[2px]"></span>
+                                <span class="h-1.5 bg-current rounded-[2px]"></span>
+                            </div>
+                            <span class="text-[11px] leading-tight text-center">Grid 2x2 (4)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Container Live Video Preview -->
+                <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-zinc-900 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center">
+                    <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover transition-transform duration-300 -scale-x-100 filter-natural"></video>
+
+                    <!-- Fallback / Izin Kamera -->
+                    <div id="camera-fallback" class="hidden absolute inset-0 bg-zinc-900/95 text-white flex flex-col items-center justify-center p-6 text-center z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center mb-3">
+                            <i data-lucide="camera-off" class="w-6 h-6 text-pink-400"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold mb-1">Akses Kamera Diperlukan</h3>
+                        <p class="text-xs text-zinc-400 max-w-xs mb-4">Izinkan browser mengakses kamera untuk mulai berfoto ala studio Korea, atau gunakan mode simulasi.</p>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <button onclick="initCamera()" class="px-4 py-2 rounded-xl bg-white text-zinc-900 text-xs font-semibold">Aktifkan Kamera</button>
+                            <button onclick="enableDemoMode()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-700">Gunakan Kamera Simulasi</button>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Atas di Dalam Layar Kamera (Balik Kamera & Mirror) -->
+                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-20">
+                        <div class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="live-status-text">LIVE STUDIO</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleMirror()" id="btn-mirror" title="Cermin / Mirror" class="btn-studio px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 border border-white/15">
+                                <i data-lucide="flip-horizontal" class="w-3.5 h-3.5 text-pink-300"></i>
+                                <span>Mirror: ON</span>
+                            </button>
+                            <button onclick="switchCamera()" title="Balik Kamera Depan/Belakang" class="btn-studio p-2 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white border border-white/15">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Guide Grid Tipis Ala Studio -->
+                    <div class="pointer-events-none absolute inset-0 border border-white/15 rounded-2xl grid grid-cols-3 grid-rows-3">
+                        <div class="border-r border-b border-white/10"></div>
+                        <div class="border-r border-b border-white/10"></div>
+                        <div class="border-b border-white/10"></div>
+                        <div class="border-r border-b border-white/10"></div>
+                        <div class="border-r border-b border-white/10"></div>
+                        <div class="border-b border-white/10"></div>
+                        <div class="border-r border-white/10"></div>
+                        <div class="border-r border-white/10"></div>
+                        <div></div>
+                    </div>
+
+                    <!-- Overlay Hitung Mundur (Countdown 3-2-1) -->
+                    <div id="countdown-overlay" class="hidden absolute inset-0 bg-black/25 backdrop-blur-[2px] flex flex-col items-center justify-center z-30">
+                        <span id="countdown-pose-label" class="px-3 py-1 rounded-full bg-white/90 text-zinc-900 text-xs font-bold mb-2 shadow">
+                            Pose 1 dari 4
+                        </span>
+                        <div id="countdown-number" class="text-7xl sm:text-8xl font-extrabold text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
+                            3
+                        </div>
+                        <p class="text-white/90 text-xs font-medium mt-2">Siapkan pose terbaikmu!</p>
+                    </div>
+                </div>
+
+                <!-- Thumbnail Hasil Jepretan Sementara -->
+                <div id="temp-thumbnails-wrapper" class="mt-3 pt-3 border-t border-zinc-100">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-[11px] font-semibold text-zinc-500">Hasil Jepretan Sesi Ini</span>
+                        <button id="btn-retake-session" onclick="resetCaptureSession()" class="hidden text-[11px] font-semibold text-rose-500 hover:text-rose-600 flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                            Ulangi Sesi
+                        </button>
+                    </div>
+                    <div id="temp-thumbnails" class="grid grid-cols-4 gap-2">
+                        <!-- Diisi dinamis oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Deretan Filter Cantik (Horizontal Scroll) -->
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-xs font-semibold text-zinc-700 flex items-center gap-1.5">
+                            <i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-500"></i>
+                            Filter Estetik Studio
+                        </span>
+                        <span id="active-filter-name" class="text-[11px] font-medium text-zinc-500">Natural</span>
+                    </div>
+
+                    <div id="filter-carousel" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-1 px-1">
+                        <!-- Item filter dibuat dinamis via JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Shutter Besar "Mulai Foto" -->
+                <div class="mt-5 flex flex-col items-center">
+                    <button id="btn-start-capture" onclick="startPhotoSession()" class="btn-studio w-full sm:w-auto sm:min-w-[260px] py-3.5 px-8 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm shadow-float flex items-center justify-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-pink-400 text-zinc-900 flex items-center justify-center">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <span>Mulai Foto</span>
+                    </button>
+                    <p class="text-[11px] text-zinc-400 mt-2 text-center">Otomatis hitung mundur 3 detik per pose</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: EDITOR FRAME & DOWNLOAD ==================== -->
+        <section id="view-editor" class="hidden space-y-4">
+            
+            <!-- Tombol Kembali Foto Ulang -->
+            <div class="flex items-center justify-between">
+                <button onclick="retakeFromEditor()" class="btn-studio inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 shadow-sm">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Foto Ulang</span>
+                </button>
+                <span class="text-xs font-medium text-zinc-500">Langkah 3: Percantik & Simpan</span>
+            </div>
+
+            <!-- Pratinjau Hasil Strip Foto Utuh (Canvas Render) -->
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-soft border border-zinc-100 flex flex-col items-center">
+                <div class="w-full flex justify-center items-center bg-zinc-100/80 rounded-2xl p-4 sm:p-6 overflow-hidden">
+                    <canvas id="photostrip-canvas" class="max-h-[58vh] w-auto h-auto rounded-lg shadow-float transition-all duration-200"></canvas>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-2.5 flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3 h-3 text-pink-400"></i>
+                    Pratinjau resolusi tinggi siap unduh
+                </p>
+            </div>
+
+            <!-- Panel Pemilihan Kategori & Desain Frame -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-zinc-100 space-y-4">
+                
+                <!-- Tab Kategori Frame -->
+                <div>
+                    <label class="text-xs font-bold text-zinc-800 block mb-2">1. Pilih Kategori & Desain Frame</label>
+                    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Grid / Carousel Desain Frame per Kategori -->
+                <div id="frame-options-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                    <!-- Diisi oleh JS -->
+                </div>
+
+                <!-- Panel Khusus Tab Custom Frame -->
+                <div id="custom-frame-panel" class="hidden p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] font-semibold text-zinc-600 block mb-1">Warna Latar Bingkai</label>
+                            <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-zinc-200">
+                                <input type="color" id="custom-bg-color" value="#FFE4E6" onchange="updateCustomColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent">
+                                <span id="custom-bg-hex" class="text-xs font-mono text-zinc-600">#FFE4E6</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-semibold text-zinc-600 block mb-1">Warna Teks & Garis</label>
+                            <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-zinc-200">
+                                <input type="color" id="custom-text-color" value="#18181B" onchange="updateCustomColors()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent">
+                                <span id="custom-text-hex" class="text-xs font-mono text-zinc-600">#18181B</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload PNG Overlay Sendiri (PRO) -->
+                    <div class="pt-2 border-t border-zinc-200/80">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-semibold text-zinc-800 flex items-center gap-1">
+                                Upload Frame PNG Sendiri
+                                <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-100 text-amber-800">PRO</span>
+                            </span>
+                            <button onclick="downloadCanvaGuide()" class="text-[11px] font-semibold text-pink-600 hover:underline flex items-center gap-1">
+                                <i data-lucide="download" class="w-3 h-3"></i>
+                                Panduan Ukuran Canva
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label onclick="handleCustomPngClick(event)" class="btn-studio flex-1 cursor-pointer py-2.5 px-3 rounded-xl border border-dashed border-zinc-300 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 flex items-center justify-center gap-2">
+                                <i data-lucide="upload" class="w-4 h-4 text-zinc-500"></i>
+                                <span id="custom-png-label">Pilih File PNG Transparan...</span>
+                                <input type="file" id="custom-png-input" accept="image/png" onchange="handleCustomPngUpload(event)" class="hidden">
+                            </label>
+                            <button id="btn-clear-png" onclick="clearCustomPng()" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus Overlay PNG">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kustomisasi Teks / Judul Acara & Font -->
+                <div class="pt-3 border-t border-zinc-100 space-y-3">
+                    <label class="text-xs font-bold text-zinc-800 block">2. Teks / Judul Acara & Gaya Huruf</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="sm:col-span-2">
+                            <input type="text" id="caption-input" maxlength="36" oninput="renderPhotostrip()" placeholder="Tulis tanggal atau judul acara..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm font-medium text-zinc-900 focus:outline-none focus:border-zinc-900 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <select id="font-select" onchange="renderPhotostrip()" class="w-full px-3 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm font-medium text-zinc-800 focus:outline-none focus:border-zinc-900">
+                                <option value="sans">Modern Sans</option>
+                                <option value="serif">Elegant Serif</option>
+                                <option value="cute">Cute Handwritten</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama: Simpan HD & Upgrade Pro -->
+                <div class="pt-2 space-y-2.5">
+                    <button onclick="downloadPhotostripHD()" class="btn-studio w-full py-3.5 px-6 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm shadow-float flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4 text-pink-300"></i>
+                        <span>Simpan Foto ke Galeri (HD PNG)</span>
+                    </button>
+
+                    <button id="editor-pro-cta" onclick="openProModal()" class="btn-studio w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-50 via-purple-50 to-amber-50 border border-pink-200/80 text-zinc-800 text-xs font-semibold flex items-center justify-center gap-1.5 hover:brightness-95">
+                        <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-500"></i>
+                        <span>Buka Semua Frame & Hapus Watermark (Pro)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER & AD BANNER BAWAH ==================== -->
+    <footer class="w-full bg-white border-t border-zinc-100 mt-6">
+        <!-- Slot Iklan Banner Bawah -->
+        <div class="w-full bg-zinc-50 py-2 px-4 flex items-center justify-center border-b border-zinc-100">
+            <div class="w-full max-w-2xl h-12 rounded-lg border border-dashed border-zinc-300 bg-white/70 flex items-center justify-center text-[11px] font-medium text-zinc-400 tracking-wide uppercase">
+                <span>Slot Iklan Banner Bawah (Responsive Display Ad)</span>
+            </div>
+        </div>
+        <div class="max-w-3xl mx-auto px-4 py-3 text-center text-[11px] text-zinc-400">
+            &copy; 2026 Celestial Studios Photobooth &bull; 100% Client-Side Privacy (Foto tidak dikirim ke server)
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL UPGRADE PRO ==================== -->
+    <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-zinc-100 relative animate-[countPop_0.25s_ease-out]">
+            <button onclick="closeProModal()" class="absolute top-4 right-4 p-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-200 via-pink-200 to-purple-200 flex items-center justify-center mb-4 shadow-sm">
+                <i data-lucide="crown" class="w-6 h-6 text-zinc-900"></i>
+            </div>
+
+            <h2 class="text-lg font-bold text-zinc-900">Celestial Studios PRO</h2>
+            <p class="text-xs text-zinc-500 mt-1">Nikmati pengalaman self-photobooth tanpa batas dengan akses penuh ke seluruh koleksi eksklusif.</p>
+
+            <!-- Harga Sekali Bayar -->
+            <div class="my-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-baseline justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-zinc-500 block">Akses Seumur Hidup</span>
+                    <span class="text-2xl font-extrabold text-zinc-900">Rp 25.000</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Sekali Bayar</span>
+            </div>
+
+            <!-- Daftar Keuntungan Pro -->
+            <ul class="space-y-2 text-xs text-zinc-700 mb-5">
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                    <span>Buka <strong>semua frame PRO</strong> (Cute, Ultah, Pernikahan, Event)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                    <span><strong>Hapus watermark</strong> otomatis di bagian bawah foto</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                    <span>Fitur <strong>Upload Desain Frame PNG Sendiri</strong> (Canva)</span>
+                </li>
+            </ul>
+
+            <!-- Input Kode Akses Pro -->
+            <div class="pt-3 border-t border-zinc-100">
+                <label class="text-[11px] font-bold text-zinc-700 block mb-1.5">Punya Kode Akses Pro?</label>
+                <div class="flex gap-2">
+                    <input type="text" id="pro-code-input" placeholder="Masukkan kode (cth: STUDIOPRO2026)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold uppercase tracking-wider focus:outline-none focus:border-zinc-900">
+                    <button onclick="redeemProCode()" class="btn-studio px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800">
+                        Aktifkan
+                    </button>
+                </div>
+                <p class="text-[10px] text-zinc-400 mt-1.5">Gunakan kode promo <span class="font-mono font-semibold text-zinc-600">STUDIOPRO2026</span> untuk membuka fitur Pro.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ==================== STATE APLIKASI ====================
+        const APP_STATE = {
+            step: 1,
+            layout: 'strip4', // 'strip4' | 'strip3' | 'grid2x2'
+            filter: 'natural',
+            isMirrored: true,
+            facingMode: 'user',
+            stream: null,
+            demoMode: false,
+            isCapturing: false,
+            capturedPhotos: [], // Array of Image objects / dataURLs
+            isPro: false,
+            activeCategory: 'cute',
+            selectedFrameId: 'coquette_pink',
+            customBgColor: '#FFE4E6',
+            customTextColor: '#18181B',
+            customOverlayImg: null,
+            captionText: ''
+        };
+
+        // Konfigurasi Filter Kamera
+        const FILTERS = [
+            { id: 'natural', name: 'Natural', cssClass: 'filter-natural', canvasFilter: 'none', swatch: 'from-zinc-200 to-zinc-300' },
+            { id: 'soft', name: 'Soft Beauty', cssClass: 'filter-soft', canvasFilter: 'brightness(1.08) contrast(0.94) saturate(1.08)', swatch: 'from-pink-100 to-rose-200' },
+            { id: 'korean', name: 'Korean Studio', cssClass: 'filter-korean', canvasFilter: 'brightness(1.12) contrast(1.04) saturate(0.92) hue-rotate(-3deg)', swatch: 'from-sky-100 to-indigo-100' },
+            { id: 'digicam', name: 'Digicam 2000s', cssClass: 'filter-digicam', canvasFilter: 'contrast(1.18) saturate(1.25) brightness(1.03) sepia(0.12)', swatch: 'from-amber-200 to-orange-300' },
+            { id: 'peach', name: 'Warm Peach', cssClass: 'filter-peach', canvasFilter: 'brightness(1.07) saturate(1.15) sepia(0.18) hue-rotate(-8deg)', swatch: 'from-orange-100 to-pink-200' },
+            { id: 'bw', name: 'Classic B&W', cssClass: 'filter-bw', canvasFilter: 'grayscale(1) contrast(1.18) brightness(1.04)', swatch: 'from-zinc-700 to-zinc-950' }
+        ];
+
+        // Konfigurasi Kategori & Frame Ilustrasi
+        const FRAME_CATEGORIES = [
+            { id: 'cute', label: 'Cute & Aesthetic' },
+            { id: 'birthday', label: 'Ulang Tahun' },
+            { id: 'wedding', label: 'Pernikahan' },
+            { id: 'event', label: 'Gathering & Event' },
+            { id: 'custom', label: 'Custom Frame' }
+        ];
+
+        const FRAMES = [
+            // --- CUTE & AESTHETIC (6 Gratis, 4 Pro) ---
+            { id: 'coquette_pink', cat: 'cute', name: 'Coquette Ribbon Pink', pro: false, previewBg: '#FCE7F3', accent: '#F472B6' },
+            { id: 'kawaii_bear', cat: 'cute', name: 'Kawaii Bear & Stars', pro: false, previewBg: '#FEF3C7', accent: '#D97706' },
+            { id: 'y2k_chrome', cat: 'cute', name: 'Y2K Chrome Stars', pro: false, previewBg: '#E0F2FE', accent: '#38BDF8' },
+            { id: 'matcha_gingham', cat: 'cute', name: 'Matcha Gingham', pro: false, previewBg: '#DCFCE7', accent: '#4ADE80' },
+            { id: 'cherry_sparkle', cat: 'cute', name: 'Cherry Sparkle', pro: false, previewBg: '#FFFFFF', accent: '#E11D48' },
+            { id: 'classic_white', cat: 'cute', name: 'Classic Studio White', pro: false, previewBg: '#FAFAFA', accent: '#18181B' },
+            { id: 'strawberry_milk', cat: 'cute', name: 'Strawberry Milkshake', pro: true, previewBg: '#FFE4E6', accent: '#FB7185' },
+            { id: 'lilac_butterfly', cat: 'cute', name: 'Lilac Butterfly', pro: true, previewBg: '#F3E8FF', accent: '#A855F7' },
+            { id: 'retro_newspaper', cat: 'cute', name: 'Retro Newspaper', pro: true, previewBg: '#E7E5E4', accent: '#292524' },
+            { id: 'peach_sunset', cat: 'cute', name: 'Peach Sunset Glow', pro: true, previewBg: '#FFEDD5', accent: '#F97316' },
+
+            // --- ULANG TAHUN (1 Gratis, 2 Pro) ---
+            { id: 'bday_cupcake', cat: 'birthday', name: 'Birthday Cupcake Pastel', pro: false, previewBg: '#FEF9C3', accent: '#F472B6' },
+            { id: 'bday_confetti', cat: 'birthday', name: 'Confetti Party Pop', pro: true, previewBg: '#EFF6FF', accent: '#3B82F6' },
+            { id: 'bday_balloon', cat: 'birthday', name: 'Golden Balloon', pro: true, previewBg: '#18181B', accent: '#FBBF24' },
+
+            // --- PERNIKAHAN (Semua PRO) ---
+            { id: 'wed_ivory', cat: 'wedding', name: 'Ivory Gold Floral', pro: true, previewBg: '#FFFBEB', accent: '#D97706' },
+            { id: 'wed_sage', cat: 'wedding', name: 'Sage Botanical', pro: true, previewBg: '#ECFDF5', accent: '#059669' },
+            { id: 'wed_rose', cat: 'wedding', name: 'Minimalist Rose Wedding', pro: true, previewBg: '#FFF1F2', accent: '#BE123C' },
+
+            // --- GATHERING & EVENT (1 Gratis, 3 Pro) ---
+            { id: 'evt_polaroid', cat: 'event', name: 'Polaroid Fun Day', pro: false, previewBg: '#F4F4F5', accent: '#3F3F46' },
+            { id: 'evt_grad', cat: 'event', name: 'Graduation Gold-Black', pro: true, previewBg: '#18181B', accent: '#EAB308' },
+            { id: 'evt_eid', cat: 'event', name: 'Eid Mubarak Ketupat', pro: true, previewBg: '#ECFDF5', accent: '#10B981' },
+            { id: 'evt_neon', cat: 'event', name: 'Neon Night Party', pro: true, previewBg: '#09090B', accent: '#E879F9' }
+        ];
+
+        // ==================== AUDIO ENGINE (TONE.JS) ====================
+        let synth = null;
+        function playSound(type) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.Synth().toDestination();
+                }
+                if (type === 'beep') {
+                    synth.triggerAttackRelease('C5', '16n');
+                } else if (type === 'shutter') {
+                    // Efek suara shutter kamera mekanik
+                    const noise = new Tone.NoiseSynth({
+                        noise: { type: 'white' },
+                        envelope: { attack: 0.005, decay: 0.08, sustain: 0 }
+                    }).toDestination();
+                    noise.triggerAttackRelease('16n');
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio
+            }
+        }
+
+        // ==================== NOTIFIKASI TOAST ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-zinc-900 text-white',
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-zinc-950'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-lg transition-all duration-300 transform translate-y-0 opacity-100 text-center`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // ==================== INISIALISASI APLIKASI ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Set tanggal default hari ini pada input teks
+            const today = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDate = today.toLocaleDateString('id-ID', options);
+            APP_STATE.captionText = formattedDate;
+            document.getElementById('caption-input').value = formattedDate;
+
+            // Cek status Pro di localStorage
+            if (localStorage.getItem('celestial_pro_unlocked') === 'true') {
+                activateProState(true);
+            }
+
+            renderFilterCarousel();
+            renderThumbnailSlots();
+            renderCategoryTabs();
+            renderFrameOptions();
+            initCamera();
+        });
+
+        // ==================== MANAJEMEN KAMERA (WEBRTC) ====================
+        async function initCamera() {
+            const video = document.getElementById('webcam-video');
+            const fallback = document.getElementById('camera-fallback');
+
+            if (APP_STATE.stream) {
+                APP_STATE.stream.getTracks().forEach(track => track.stop());
+            }
+
+            try {
+                const constraints = {
+                    video: {
+                        facingMode: APP_STATE.facingMode,
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
+                    },
+                    audio: false
+                };
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                APP_STATE.stream = stream;
+                APP_STATE.demoMode = false;
+                video.srcObject = stream;
+                fallback.classList.add('hidden');
+                document.getElementById('live-status-text').textContent = 'LIVE STUDIO';
+            } catch (err) {
+                console.warn('Kamera tidak tersedia:', err);
+                fallback.classList.remove('hidden');
+            }
+        }
+
+        function enableDemoMode() {
+            APP_STATE.demoMode = true;
+            document.getElementById('camera-fallback').classList.add('hidden');
+            document.getElementById('live-status-text').textContent = 'SIMULASI STUDIO';
+            showToast('Mode kamera simulasi aktif. Siap jepret!', 'info');
+        }
+
+        function switchCamera() {
+            APP_STATE.facingMode = APP_STATE.facingMode === 'user' ? 'environment' : 'user';
+            // Otomatis matikan mirror jika kamera belakang
+            if (APP_STATE.facingMode === 'environment' && APP_STATE.isMirrored) {
+                toggleMirror();
+            } else if (APP_STATE.facingMode === 'user' && !APP_STATE.isMirrored) {
+                toggleMirror();
+            }
+            initCamera();
+            showToast(APP_STATE.facingMode === 'user' ? 'Kamera Depan' : 'Kamera Belakang');
+        }
+
+        function toggleMirror() {
+            APP_STATE.isMirrored = !APP_STATE.isMirrored;
+            const video = document.getElementById('webcam-video');
+            const btnText = document.querySelector('#btn-mirror span');
+            if (APP_STATE.isMirrored) {
+                video.classList.add('-scale-x-100');
+                btnText.textContent = 'Mirror: ON';
+            } else {
+                video.classList.remove('-scale-x-100');
+                btnText.textContent = 'Mirror: OFF';
+            }
+        }
+
+        // ==================== PILIHAN LAYOUT & FILTER ====================
+        function getRequiredPoseCount() {
+            return APP_STATE.layout === 'strip3' ? 3 : 4;
+        }
+
+        function selectLayout(layoutId) {
+            if (APP_STATE.isCapturing) return;
+            APP_STATE.layout = layoutId;
+
+            document.querySelectorAll('.layout-btn').forEach(btn => {
+                btn.className = 'layout-btn btn-studio py-2.5 px-2 rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 text-xs font-medium flex flex-col items-center gap-1';
+            });
+
+            const activeBtn = document.getElementById(`btn-layout-${layoutId}`);
+            activeBtn.className = 'layout-btn btn-studio py-2.5 px-2 rounded-2xl border-2 border-zinc-900 bg-zinc-900 text-white text-xs font-semibold flex flex-col items-center gap-1';
+
+            const count = getRequiredPoseCount();
+            document.getElementById('pose-counter-badge').textContent = `${count} Pose`;
+
+            APP_STATE.capturedPhotos = [];
+            renderThumbnailSlots();
+        }
+
+        function renderFilterCarousel() {
+            const container = document.getElementById('filter-carousel');
+            container.innerHTML = '';
+
+            FILTERS.forEach(f => {
+                const isSelected = APP_STATE.filter === f.id;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectFilter(f.id);
+                btn.className = `btn-studio shrink-0 flex flex-col items-center gap-1.5 group focus:outline-none`;
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-full p-0.5 transition-all ${isSelected ? 'ring-2 ring-zinc-900 scale-105' : 'ring-1 ring-zinc-200 opacity-80 group-hover:opacity-100'}">
+                        <div class="w-full h-full rounded-full bg-gradient-to-tr ${f.swatch} flex items-center justify-center">
+                            ${isSelected ? '<i data-lucide="check" class="w-4 h-4 text-zinc-900"></i>' : ''}
+                        </div>
+                    </div>
+                    <span class="text-[10px] ${isSelected ? 'font-bold text-zinc-900' : 'font-medium text-zinc-500'} whitespace-nowrap">${f.name}</span>
+                `;
+                container.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function selectFilter(filterId) {
+            APP_STATE.filter = filterId;
+            const filterObj = FILTERS.find(f => f.id === filterId);
+            const video = document.getElementById('webcam-video');
+
+            // Reset class filter video
+            FILTERS.forEach(f => video.classList.remove(f.cssClass));
+            video.classList.add(filterObj.cssClass);
+
+            document.getElementById('active-filter-name').textContent = filterObj.name;
+            renderFilterCarousel();
+        }
+
+        // ==================== THUMBNAIL SEMENTARA ====================
+        function renderThumbnailSlots() {
+            const container = document.getElementById('temp-thumbnails');
+            const total = getRequiredPoseCount();
+            container.className = `grid ${total === 3 ? 'grid-cols-3' : 'grid-cols-4'} gap-2`;
+            container.innerHTML = '';
+
+            for (let i = 0; i < total; i++) {
+                const photo = APP_STATE.capturedPhotos[i];
+                const slot = document.createElement('div');
+                slot.className = 'aspect-[4/3] rounded-xl bg-zinc-100 border border-zinc-200/80 overflow-hidden flex items-center justify-center relative';
+                if (photo) {
+                    slot.innerHTML = `
+                        <img src="${photo.src}" class="w-full h-full object-cover" alt="Pose ${i + 1}">
+                        <span class="absolute bottom-1 right-1 px-1.5 py-0.2 bg-black/60 text-white text-[9px] rounded font-bold">#${i + 1}</span>
+                    `;
+                } else {
+                    slot.innerHTML = `<span class="text-[11px] font-semibold text-zinc-400">Pose ${i + 1}</span>`;
+                }
+                container.appendChild(slot);
+            }
+
+            const retakeBtn = document.getElementById('btn-retake-session');
+            if (APP_STATE.capturedPhotos.length > 0 && !APP_STATE.isCapturing) {
+                retakeBtn.classList.remove('hidden');
+            } else {
+                retakeBtn.classList.add('hidden');
+            }
+        }
+
+        // ==================== PROSES JEPRET OTOMATIS (3-2-1) ====================
+        async function startPhotoSession() {
+            if (APP_STATE.isCapturing) return;
+
+            APP_STATE.isCapturing = true;
+            APP_STATE.capturedPhotos = [];
+            renderThumbnailSlots();
+
+            updateStepIndicator(2);
+
+            const startBtn = document.getElementById('btn-start-capture');
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const totalPoses = getRequiredPoseCount();
+            const overlay = document.getElementById('countdown-overlay');
+            const numEl = document.getElementById('countdown-number');
+            const labelEl = document.getElementById('countdown-pose-label');
+
+            overlay.classList.remove('hidden');
+
+            for (let pose = 1; pose <= totalPoses; pose++) {
+                if (!APP_STATE.isCapturing) break; // Jika dibatalkan
+
+                labelEl.textContent = `Pose ${pose} dari ${totalPoses}`;
+
+                // Hitung mundur 3 detik
+                for (let sec = 3; sec >= 1; sec--) {
+                    if (!APP_STATE.isCapturing) break;
+                    numEl.textContent = sec;
+                    numEl.classList.remove('animate-count');
+                    void numEl.offsetWidth; // trigger reflow
+                    numEl.classList.add('animate-count');
+                    playSound('beep');
+                    await sleep(950);
+                }
+
+                if (!APP_STATE.isCapturing) break;
+
+                // Efek kilatan layar & shutter
+                triggerFlashEffect();
+                playSound('shutter');
+
+                const imgObj = await captureSingleFrame(pose);
+                APP_STATE.capturedPhotos.push(imgObj);
+                renderThumbnailSlots();
+
+                if (pose < totalPoses) {
+                    await sleep(650);
+                }
+            }
+
+            overlay.classList.add('hidden');
+            APP_STATE.isCapturing = false;
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            if (APP_STATE.capturedPhotos.length === totalPoses) {
+                await sleep(400);
+                goToStep(3);
+            }
+        }
+
+        function resetCaptureSession() {
+            APP_STATE.isCapturing = false;
+            APP_STATE.capturedPhotos = [];
+            document.getElementById('countdown-overlay').classList.add('hidden');
+            renderThumbnailSlots();
+            updateStepIndicator(1);
+            showToast('Sesi diulang. Siap foto kembali!');
+        }
+
+        function triggerFlashEffect() {
+            const flash = document.getElementById('flash-overlay');
+            flash.classList.remove('animate-flash');
+            void flash.offsetWidth;
+            flash.classList.add('animate-flash');
+        }
+
+        function captureSingleFrame(poseNumber) {
+            return new Promise((resolve) => {
+                const video = document.getElementById('webcam-video');
+                const offCanvas = document.createElement('canvas');
+                const w = 960;
+                const h = 720; // Rasio 4:3
+                offCanvas.width = w;
+                offCanvas.height = h;
+                const ctx = offCanvas.getContext('2d');
+
+                const filterObj = FILTERS.find(f => f.id === APP_STATE.filter);
+                ctx.filter = filterObj ? filterObj.canvasFilter : 'none';
+
+                if (!APP_STATE.demoMode && video.readyState >= 2) {
+                    ctx.save();
+                    if (APP_STATE.isMirrored) {
+                        ctx.translate(w, 0);
+                        ctx.scale(-1, 1);
+                    }
+
+                    // Crop center agar sesuai rasio 4:3 tanpa gepeng
+                    const vw = video.videoWidth || 640;
+                    const vh = video.videoHeight || 480;
+                    const targetRatio = w / h;
+                    const videoRatio = vw / vh;
+
+                    let sx = 0, sy = 0, sw = vw, sh = vh;
+                    if (videoRatio > targetRatio) {
+                        sw = vh * targetRatio;
+                        sx = (vw - sw) / 2;
+                    } else {
+                        sh = vw / targetRatio;
+                        sy = (vh - sh) / 2;
+                    }
+
+                    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+                    ctx.restore();
+                } else {
+                    // Gambar ilustrasi studio simulasi jika kamera tidak tersedia
+                    const gradients = [
+                        ['#FCE7F3', '#E0E7FF'],
+                        ['#FEF3C7', '#FCE7F3'],
+                        ['#DCFCE7', '#E0F2FE'],
+                        ['#F3E8FF', '#FFE4E6']
+                    ];
+                    const pair = gradients[(poseNumber - 1) % gradients.length];
+                    const grad = ctx.createLinearGradient(0, 0, w, h);
+                    grad.addColorStop(0, pair[0]);
+                    grad.addColorStop(1, pair[1]);
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Ilustrasi karakter lucu simulasi
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.beginPath();
+                    ctx.arc(w / 2, h / 2 - 20, 150, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#18181B';
+                    ctx.beginPath();
+                    ctx.arc(w / 2 - 50, h / 2 - 40, 14, 0, Math.PI * 2);
+                    ctx.arc(w / 2 + 50, h / 2 - 40, 14, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#F472B6';
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.arc(w / 2, h / 2 - 5, 35, 0.2, Math.PI - 0.2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#52525B';
+                    ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`Celestial Pose #${poseNumber}`, w / 2, h - 70);
+                }
+
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.src = offCanvas.toDataURL('image/png');
+            });
+        }
+
+        function sleep(ms) {
+            return new Promise(r => setTimeout(r, ms));
+        }
+
+        // ==================== NAVIGASI STEP ====================
+        function updateStepIndicator(step) {
+            APP_STATE.step = step;
+            for (let i = 1; i <= 3; i++) {
+                const pill = document.getElementById(`step-pill-${i}`);
+                const numBadge = pill.querySelector('span:first-child');
+                if (i === step) {
+                    pill.className = 'step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 bg-white text-zinc-900 shadow-sm font-semibold transition-all';
+                    numBadge.className = 'w-4 h-4 rounded-full bg-zinc-900 text-white text-[10px] flex items-center justify-center';
+                } else if (i < step) {
+                    pill.className = 'step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-zinc-700 font-medium transition-all';
+                    numBadge.className = 'w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center';
+                } else {
+                    pill.className = 'step-pill flex-1 py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 text-zinc-400 transition-all';
+                    numBadge.className = 'w-4 h-4 rounded-full bg-zinc-200 text-zinc-600 text-[10px] flex items-center justify-center';
+                }
+            }
+        }
+
+        function goToStep(step) {
+            if (step === 3 && APP_STATE.capturedPhotos.length < getRequiredPoseCount()) {
+                showToast('Ambil foto terlebih dahulu sebelum memilih frame!', 'warning');
+                return;
+            }
+            updateStepIndicator(step);
+
+            if (step === 1 || step === 2) {
+                document.getElementById('view-camera').classList.remove('hidden');
+                document.getElementById('view-editor').classList.add('hidden');
+            } else if (step === 3) {
+                document.getElementById('view-camera').classList.add('hidden');
+                document.getElementById('view-editor').classList.remove('hidden');
+                renderPhotostrip();
+            }
+        }
+
+        function retakeFromEditor() {
+            APP_STATE.capturedPhotos = [];
+            renderThumbnailSlots();
+            goToStep(1);
+        }
+
+        // ==================== EDITOR FRAME & KATEGORI ====================
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = '';
+
+            FRAME_CATEGORIES.forEach(cat => {
+                const isActive = APP_STATE.activeCategory === cat.id;
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    APP_STATE.activeCategory = cat.id;
+                    if (cat.id === 'custom') {
+                        APP_STATE.selectedFrameId = 'custom';
+                    } else {
+                        const firstInCat = FRAMES.find(f => f.cat === cat.id);
+                        if (firstInCat && (!firstInCat.pro || APP_STATE.isPro)) {
+                            APP_STATE.selectedFrameId = firstInCat.id;
+                        }
+                    }
+                    renderCategoryTabs();
+                    renderFrameOptions();
+                    renderPhotostrip();
+                };
+                btn.className = `btn-studio shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    isActive
+                        ? 'bg-zinc-900 text-white shadow-sm'
+                        : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70'
+                }`;
+                btn.textContent = cat.label;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderFrameOptions() {
+            const grid = document.getElementById('frame-options-container');
+            const customPanel = document.getElementById('custom-frame-panel');
+
+            if (APP_STATE.activeCategory === 'custom') {
+                grid.classList.add('hidden');
+                customPanel.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            customPanel.classList.add('hidden');
+            grid.innerHTML = '';
+
+            const items = FRAMES.filter(f => f.cat === APP_STATE.activeCategory);
+
+            items.forEach(frame => {
+                const isLocked = frame.pro && !APP_STATE.isPro;
+                const isSelected = APP_STATE.selectedFrameId === frame.id;
+
+                const card = document.createElement('button');
+                card.onclick = () => {
+                    if (isLocked) {
+                        openProModal();
+                        showToast(`Frame "${frame.name}" khusus pengguna PRO`, 'warning');
+                        return;
+                    }
+                    APP_STATE.selectedFrameId = frame.id;
+                    renderFrameOptions();
+                    renderPhotostrip();
+                };
+
+                card.className = `btn-studio relative p-2.5 rounded-2xl border text-left flex flex-col justify-between transition-all ${
+                    isSelected
+                        ? 'border-zinc-900 bg-zinc-50 ring-2 ring-zinc-900/10'
+                        : 'border-zinc-200 bg-white hover:border-zinc-300'
+                }`;
+
+                card.innerHTML = `
+                    <div class="w-full h-12 rounded-xl mb-2 flex items-center justify-center relative overflow-hidden border border-black/5" style="background-color: ${frame.previewBg}">
+                        <div class="w-4 h-4 rounded-full shadow-sm" style="background-color: ${frame.accent}"></div>
+                        ${
+                            frame.pro
+                                ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-extrabold ${
+                                      APP_STATE.isPro ? 'bg-emerald-500 text-white' : 'bg-zinc-900/85 text-amber-300'
+                                  } flex items-center gap-0.5">
+                                      ${APP_STATE.isPro ? 'PRO' : '<i data-lucide="lock" class="w-2.5 h-2.5"></i> PRO'}
+                                   </span>`
+                                : `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-white/90 text-zinc-700 shadow-xs">GRATIS</span>`
+                        }
+                    </div>
+                    <span class="text-[11px] font-semibold text-zinc-800 leading-tight line-clamp-2">${frame.name}</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function updateCustomColors() {
+            const bg = document.getElementById('custom-bg-color').value;
+            const txt = document.getElementById('custom-text-color').value;
+            APP_STATE.customBgColor = bg;
+            APP_STATE.customTextColor = txt;
+            document.getElementById('custom-bg-hex').textContent = bg.toUpperCase();
+            document.getElementById('custom-text-hex').textContent = txt.toUpperCase();
+            APP_STATE.selectedFrameId = 'custom';
+            renderPhotostrip();
+        }
+
+        function handleCustomPngClick(e) {
+            if (!APP_STATE.isPro) {
+                e.preventDefault();
+                openProModal();
+                showToast('Upload PNG Custom hanya tersedia untuk akun PRO!', 'warning');
+            }
+        }
+
+        function handleCustomPngUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    APP_STATE.customOverlayImg = img;
+                    APP_STATE.selectedFrameId = 'custom';
+                    document.getElementById('custom-png-label').textContent = file.name;
+                    document.getElementById('btn-clear-png').classList.remove('hidden');
+                    renderPhotostrip();
+                    showToast('Overlay PNG berhasil diterapkan!', 'success');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCustomPng() {
+            APP_STATE.customOverlayImg = null;
+            document.getElementById('custom-png-input').value = '';
+            document.getElementById('custom-png-label').textContent = 'Pilih File PNG Transparan...';
+            document.getElementById('btn-clear-png').classList.add('hidden');
+            renderPhotostrip();
+        }
+
+        function downloadCanvaGuide() {
+            const guideCanvas = document.createElement('canvas');
+            const isGrid = APP_STATE.layout === 'grid2x2';
+            const is3 = APP_STATE.layout === 'strip3';
+
+            const w = isGrid ? 1200 : 640;
+            const h = isGrid ? 1050 : (is3 ? 1560 : 2020);
+            guideCanvas.width = w;
+            guideCanvas.height = h;
+            const ctx = guideCanvas.getContext('2d');
+
+            // Background transparan dengan garis panduan
+            ctx.fillStyle = '#FCE7F3';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#DB2777';
+            ctx.lineWidth = 6;
+            ctx.setLineDash([16, 12]);
+            ctx.strokeRect(12, 12, w - 24, h - 24);
+
+            // Lubang foto panduan
+            const slots = getPhotoSlotsGeometry(w, h);
+            ctx.setLineDash([]);
+            slots.forEach((s, idx) => {
+                ctx.clearRect(s.x, s.y, s.w, s.h);
+                ctx.strokeStyle = '#18181B';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(s.x, s.y, s.w, s.h);
+                ctx.fillStyle = '#18181B';
+                ctx.font = 'bold 28px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Area Transparan Foto #${idx + 1} (${s.w}x${s.h}px)`, s.x + s.w / 2, s.y + s.h / 2);
+            });
+
+            ctx.fillStyle = '#831843';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Panduan Canva: ${w} x ${h} px (Export sebagai PNG Transparan)`, w / 2, h - 60);
+
+            const link = document.createElement('a');
+            link.download = `Panduan-Canva-Celestial-${APP_STATE.layout}.png`;
+            link.href = guideCanvas.toDataURL('image/png');
+            link.click();
+            showToast('Template panduan Canva diunduh!', 'success');
+        }
+
+        // ==================== GEOMETRI & RENDERING CANVAS HD ====================
+        function getPhotoSlotsGeometry(canvasW, canvasH) {
+            const pad = 44;
+            const gap = 28;
+            const footerSpace = 170;
+
+            if (APP_STATE.layout === 'grid2x2') {
+                const slotW = Math.floor((canvasW - pad * 2 - gap) / 2);
+                const slotH = Math.floor(slotW * 0.75); // 4:3
+                return [
+                    { x: pad, y: pad, w: slotW, h: slotH },
+                    { x: pad + slotW + gap, y: pad, w: slotW, h: slotH },
+                    { x: pad, y: pad + slotH + gap, w: slotW, h: slotH },
+                    { x: pad + slotW + gap, y: pad + slotH + gap, w: slotW, h: slotH }
+                ];
+            } else {
+                const count = APP_STATE.layout === 'strip3' ? 3 : 4;
+                const slotW = canvasW - pad * 2;
+                const slotH = Math.floor(slotW * 0.75); // 4:3
+                const slots = [];
+                for (let i = 0; i < count; i++) {
+                    slots.push({
+                        x: pad,
+                        y: pad + i * (slotH + gap),
+                        w: slotW,
+                        h: slotH
+                    });
+                }
+                return slots;
+            }
+        }
+
+        function renderPhotostrip() {
+            const canvas = document.getElementById('photostrip-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const isGrid = APP_STATE.layout === 'grid2x2';
+            const count = getRequiredPoseCount();
+            const pad = 44;
+            const gap = 28;
+            const footerSpace = 175;
+
+            let canvasW, canvasH;
+            if (isGrid) {
+                canvasW = 1200;
+                const slotW = Math.floor((canvasW - pad * 2 - gap) / 2);
+                const slotH = Math.floor(slotW * 0.75);
+                canvasH = pad + slotH * 2 + gap + footerSpace;
+            } else {
+                canvasW = 640;
+                const slotW = canvasW - pad * 2;
+                const slotH = Math.floor(slotW * 0.75);
+                canvasH = pad + count * slotH + (count - 1) * gap + footerSpace;
+            }
+
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+
+            const slots = getPhotoSlotsGeometry(canvasW, canvasH);
+            const frameId = APP_STATE.selectedFrameId;
+
+            // 1. Gambar Latar & Motif Pola Frame
+            const themeStyle = drawFrameBackground(ctx, canvasW, canvasH, frameId, slots);
+
+            // 2. Gambar Foto-Foto ke Dalam Slot
+            slots.forEach((slot, idx) => {
+                ctx.save();
+                roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, themeStyle.photoRadius || 16);
+                ctx.clip();
+
+                const img = APP_STATE.capturedPhotos[idx];
+                if (img) {
+                    ctx.drawImage(img, slot.x, slot.y, slot.w, slot.h);
+                } else {
+                    ctx.fillStyle = '#E4E4E7';
+                    ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+                }
+                ctx.restore();
+
+                // Bingkai garis foto jika ada
+                if (themeStyle.photoBorderColor) {
+                    ctx.save();
+                    ctx.strokeStyle = themeStyle.photoBorderColor;
+                    ctx.lineWidth = themeStyle.photoBorderWidth || 3;
+                    roundRectPath(ctx, slot.x, slot.y, slot.w, slot.h, themeStyle.photoRadius || 16);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            });
+
+            // 3. Gambar Dekorasi / Stiker Ilustrasi Vektor di Atas & Sekeliling Foto
+            drawFrameDecorations(ctx, canvasW, canvasH, frameId, slots);
+
+            // 4. Jika Custom PNG Upload aktif
+            if (frameId === 'custom' && APP_STATE.customOverlayImg) {
+                ctx.drawImage(APP_STATE.customOverlayImg, 0, 0, canvasW, canvasH);
+            }
+
+            // 5. Render Teks Judul Acara / Tanggal
+            const captionVal = document.getElementById('caption-input').value.trim();
+            const fontChoice = document.getElementById('font-select').value;
+            const footerTop = canvasH - footerSpace;
+            const centerX = canvasW / 2;
+
+            let fontStack = '"Plus Jakarta Sans", sans-serif';
+            let fontSize = isGrid ? 32 : 26;
+            if (fontChoice === 'serif') {
+                fontStack = '"Playfair Display", serif';
+                fontSize = isGrid ? 34 : 28;
+            } else if (fontChoice === 'cute') {
+                fontStack = '"Caveat", cursive';
+                fontSize = isGrid ? 44 : 36;
+            }
+
+            ctx.save();
+            ctx.fillStyle = themeStyle.textColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (captionVal) {
+                ctx.font = `700 ${fontSize}px ${fontStack}`;
+                ctx.fillText(captionVal, centerX, footerTop + 68);
+            }
+
+            // 6. Watermark Kecil (Hilang otomatis jika mode PRO aktif)
+            if (!APP_STATE.isPro) {
+                ctx.globalAlpha = 0.70;
+                ctx.font = `500 ${isGrid ? 16 : 13}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillText('Celestial Studios Photobooth', centerX, canvasH - 32);
+            }
+            ctx.restore();
+        }
+
+        // ==================== ILUSTRASI LATAR & POLA FRAME ====================
+        function drawFrameBackground(ctx, w, h, id, slots) {
+            let style = { textColor: '#18181B', photoRadius: 14, photoBorderColor: null, photoBorderWidth: 0 };
+
+            switch (id) {
+                case 'coquette_pink': {
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#FDF2F8');
+                    grad.addColorStop(1, '#FCE7F3');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    // Garis renda halus di tepi
+                    ctx.strokeStyle = '#F9A8D4';
+                    ctx.lineWidth = 4;
+                    ctx.setLineDash([10, 8]);
+                    roundRectPath(ctx, 18, 18, w - 36, h - 36, 24);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    style = { textColor: '#9D174D', photoRadius: 18, photoBorderColor: '#F472B6', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'kawaii_bear': {
+                    ctx.fillStyle = '#FEF7E0';
+                    ctx.fillRect(0, 0, w, h);
+                    // Polkadot pastel lembut
+                    ctx.fillStyle = '#FDE68A';
+                    for (let y = 30; y < h; y += 70) {
+                        for (let x = 30; x < w; x += 70) {
+                            ctx.beginPath();
+                            ctx.arc(x + (y % 140 === 0 ? 35 : 0), y, 6, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    style = { textColor: '#78350F', photoRadius: 22, photoBorderColor: '#D97706', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'y2k_chrome': {
+                    const grad = ctx.createLinearGradient(0, 0, w, h);
+                    grad.addColorStop(0, '#E0F2FE');
+                    grad.addColorStop(0.5, '#F1F5F9');
+                    grad.addColorStop(1, '#DBEAFE');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    // Grid futuristik tipis
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    for (let x = 0; x < w; x += 40) {
+                        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+                    }
+                    for (let y = 0; y < h; y += 40) {
+                        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+                    }
+                    style = { textColor: '#0369A1', photoRadius: 10, photoBorderColor: '#38BDF8', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'matcha_gingham': {
+                    // Pola kotak-kotak gingham matcha
+                    ctx.fillStyle = '#F0FDF4';
+                    ctx.fillRect(0, 0, w, h);
+                    const size = 36;
+                    for (let y = 0; y < h; y += size) {
+                        for (let x = 0; x < w; x += size) {
+                            const row = Math.floor(y / size);
+                            const col = Math.floor(x / size);
+                            if ((row + col) % 2 === 0) {
+                                ctx.fillStyle = 'rgba(134, 239, 172, 0.35)';
+                                ctx.fillRect(x, y, size, size);
+                            } else if (row % 2 === 0) {
+                                ctx.fillStyle = 'rgba(187, 247, 208, 0.45)';
+                                ctx.fillRect(x, y, size, size);
+                            }
+                        }
+                    }
+                    style = { textColor: '#166534', photoRadius: 16, photoBorderColor: '#FFFFFF', photoBorderWidth: 5 };
+                    break;
+                }
+                case 'cherry_sparkle': {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#FECDD3';
+                    ctx.lineWidth = 8;
+                    ctx.strokeRect(14, 14, w - 28, h - 28);
+                    style = { textColor: '#BE123C', photoRadius: 14, photoBorderColor: '#FDA4AF', photoBorderWidth: 2 };
+                    break;
+                }
+                case 'classic_white': {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#E4E4E7';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(20, 20, w - 40, h - 40);
+                    style = { textColor: '#18181B', photoRadius: 4, photoBorderColor: '#27272A', photoBorderWidth: 1.5 };
+                    break;
+                }
+                case 'strawberry_milk': {
+                    ctx.fillStyle = '#FFE4E6';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = '#FFFFFF';
+                    for (let y = 25; y < h; y += 55) {
+                        for (let x = 25; x < w; x += 55) {
+                            ctx.beginPath();
+                            ctx.arc(x + (y % 110 === 0 ? 27 : 0), y, 7, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    style = { textColor: '#E11D48', photoRadius: 20, photoBorderColor: '#FB7185', photoBorderWidth: 4 };
+                    break;
+                }
+                case 'lilac_butterfly': {
+                    const grad = ctx.createLinearGradient(0, 0, w, h);
+                    grad.addColorStop(0, '#F3E8FF');
+                    grad.addColorStop(1, '#FAE8FF');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    style = { textColor: '#6B21A8', photoRadius: 20, photoBorderColor: '#C084FC', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'retro_newspaper': {
+                    ctx.fillStyle = '#F5F5F4';
+                    ctx.fillRect(0, 0, w, h);
+                    // Garis header koran vintage
+                    ctx.fillStyle = '#292524';
+                    ctx.fillRect(36, 16, w - 72, 4);
+                    ctx.fillRect(36, 24, w - 72, 1.5);
+                    ctx.font = 'bold 14px "Playfair Display", serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('THE CELESTIAL DAILY • EDITION 2026 • SEOUL STUDIO', w / 2, 38);
+                    style = { textColor: '#1C1917', photoRadius: 2, photoBorderColor: '#292524', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'peach_sunset': {
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#FFEDD5');
+                    grad.addColorStop(0.5, '#FED7AA');
+                    grad.addColorStop(1, '#FECDD3');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    style = { textColor: '#9A3412', photoRadius: 18, photoBorderColor: '#FFFFFF', photoBorderWidth: 4 };
+                    break;
+                }
+                case 'bday_cupcake': {
+                    ctx.fillStyle = '#FEFCE8';
+                    ctx.fillRect(0, 0, w, h);
+                    // Garis gelombang pastel di atas
+                    ctx.fillStyle = '#FBCFE8';
+                    ctx.fillRect(0, 0, w, 26);
+                    style = { textColor: '#DB2777', photoRadius: 18, photoBorderColor: '#F472B6', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'bday_confetti': {
+                    ctx.fillStyle = '#EFF6FF';
+                    ctx.fillRect(0, 0, w, h);
+                    style = { textColor: '#1D4ED8', photoRadius: 16, photoBorderColor: '#60A5FA', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'bday_balloon': {
+                    ctx.fillStyle = '#18181B';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#FBBF24';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(18, 18, w - 36, h - 36);
+                    style = { textColor: '#FDE047', photoRadius: 14, photoBorderColor: '#F59E0B', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'wed_ivory': {
+                    ctx.fillStyle = '#FFFBEB';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#D97706';
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(22, 22, w - 44, h - 44);
+                    ctx.strokeRect(28, 28, w - 56, h - 56);
+                    style = { textColor: '#92400E', photoRadius: 8, photoBorderColor: '#D97706', photoBorderWidth: 2 };
+                    break;
+                }
+                case 'wed_sage': {
+                    ctx.fillStyle = '#ECFDF5';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#6EE7B7';
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(20, 20, w - 40, h - 40);
+                    style = { textColor: '#065F46', photoRadius: 12, photoBorderColor: '#34D399', photoBorderWidth: 2.5 };
+                    break;
+                }
+                case 'wed_rose': {
+                    ctx.fillStyle = '#FFF1F2';
+                    ctx.fillRect(0, 0, w, h);
+                    style = { textColor: '#9F1239', photoRadius: 12, photoBorderColor: '#FDA4AF', photoBorderWidth: 2.5 };
+                    break;
+                }
+                case 'evt_polaroid': {
+                    ctx.fillStyle = '#F4F4F5';
+                    ctx.fillRect(0, 0, w, h);
+                    style = { textColor: '#27272A', photoRadius: 4, photoBorderColor: '#FFFFFF', photoBorderWidth: 8 };
+                    break;
+                }
+                case 'evt_grad': {
+                    ctx.fillStyle = '#09090B';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#EAB308';
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(20, 20, w - 40, h - 40);
+                    style = { textColor: '#FACC15', photoRadius: 8, photoBorderColor: '#EAB308', photoBorderWidth: 2.5 };
+                    break;
+                }
+                case 'evt_eid': {
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#064E3B');
+                    grad.addColorStop(1, '#065F46');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#FBBF24';
+                    ctx.lineWidth = 3;
+                    roundRectPath(ctx, 20, 20, w - 40, h - 40, 24);
+                    ctx.stroke();
+                    style = { textColor: '#FDE68A', photoRadius: 16, photoBorderColor: '#FBBF24', photoBorderWidth: 2.5 };
+                    break;
+                }
+                case 'evt_neon': {
+                    ctx.fillStyle = '#09090B';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = '#E879F9';
+                    ctx.lineWidth = 4;
+                    roundRectPath(ctx, 18, 18, w - 36, h - 36, 20);
+                    ctx.stroke();
+                    style = { textColor: '#F0ABFC', photoRadius: 14, photoBorderColor: '#22D3EE', photoBorderWidth: 3 };
+                    break;
+                }
+                case 'custom':
+                default: {
+                    ctx.fillStyle = APP_STATE.customBgColor;
+                    ctx.fillRect(0, 0, w, h);
+                    style = {
+                        textColor: APP_STATE.customTextColor,
+                        photoRadius: 14,
+                        photoBorderColor: APP_STATE.customTextColor,
+                        photoBorderWidth: 2
+                    };
+                    break;
+                }
+            }
+
+            return style;
+        }
+
+        // ==================== ILUSTRASI STIKER & ORNAMEN VEKTOR ====================
+        function drawFrameDecorations(ctx, w, h, id, slots) {
+            ctx.save();
+
+            if (id === 'coquette_pink') {
+                // Pita coquette di sudut-sudut foto + untaian mutiara
+                slots.forEach((s, i) => {
+                    if (i % 2 === 0) {
+                        drawCoquetteBow(ctx, s.x + 14, s.y + 8, 22, '#EC4899');
+                    } else {
+                        drawCoquetteBow(ctx, s.x + s.w - 14, s.y + s.h - 8, 22, '#F472B6');
+                    }
+                    // Mutiara kecil di sudut berlawanan
+                    drawPearlCluster(ctx, s.x + s.w - 10, s.y + 10);
+                });
+                drawCoquetteBow(ctx, w / 2, h - 142, 28, '#DB2777');
+            }
+            else if (id === 'kawaii_bear') {
+                // Telinga beruang lucu di atas foto pertama & bintang kuning
+                const first = slots[0];
+                drawBearEars(ctx, first.x + first.w / 2, first.y, '#B45309', '#FDE68A');
+                slots.forEach((s, i) => {
+                    drawSparkleStar(ctx, s.x + 12, s.y + s.h - 12, 16, '#F59E0B');
+                    drawSparkleStar(ctx, s.x + s.w - 12, s.y + 16, 14, '#FBBF24');
+                });
+                drawCloud(ctx, 85, h - 135, 34, '#FFFFFF');
+                drawCloud(ctx, w - 85, h - 135, 34, '#FFFFFF');
+            }
+            else if (id === 'y2k_chrome') {
+                // Bintang Y2K 4-sudut berkilau & cincin orbit
+                slots.forEach((s, i) => {
+                    drawY2KStar(ctx, s.x + s.w - 10, s.y + 12, 22, '#0284C7');
+                    drawY2KStar(ctx, s.x + 12, s.y + s.h - 10, 16, '#38BDF8');
+                });
+                drawOrbitRing(ctx, w / 2, h - 140, 48, '#0284C7');
+            }
+            else if (id === 'matcha_gingham') {
+                // Bunga daisy kecil di sekeliling foto
+                slots.forEach((s) => {
+                    drawCuteFlower(ctx, s.x + 12, s.y + 12, 14, '#FFFFFF', '#FACC15');
+                    drawCuteFlower(ctx, s.x + s.w - 12, s.y + s.h - 12, 14, '#FFFFFF', '#FACC15');
+                });
+                drawCuteFlower(ctx, 75, h - 135, 16, '#FFFFFF', '#FACC15');
+                drawCuteFlower(ctx, w - 75, h - 135, 16, '#FFFFFF', '#FACC15');
+            }
+            else if (id === 'cherry_sparkle') {
+                // Buah ceri merah kecil + kilauan
+                slots.forEach((s, i) => {
+                    if (i % 2 === 0) {
+                        drawCherry(ctx, s.x + s.w - 18, s.y + 16, 12);
+                    } else {
+                        drawCherry(ctx, s.x + 18, s.y + s.h - 16, 12);
+                    }
+                    drawSparkleStar(ctx, s.x + 16, s.y + 16, 12, '#FDA4AF');
+                });
+                drawCherry(ctx, w / 2, h - 140, 14);
+            }
+            else if (id === 'strawberry_milk') {
+                slots.forEach((s, i) => {
+                    drawStrawberry(ctx, i % 2 === 0 ? s.x + 16 : s.x + s.w - 16, s.y + 16, 16);
+                });
+                drawStrawberry(ctx, 80, h - 135, 18);
+                drawStrawberry(ctx, w - 80, h - 135, 18);
+            }
+            else if (id === 'lilac_butterfly') {
+                slots.forEach((s, i) => {
+                    drawButterfly(ctx, i % 2 === 0 ? s.x + s.w - 14 : s.x + 14, s.y + 18, 18, '#A855F7');
+                    drawCuteFlower(ctx, s.x + s.w / 2, s.y + s.h, 11, '#F3E8FF', '#9333EA');
+                });
+            }
+            else if (id === 'peach_sunset') {
+                slots.forEach((s) => {
+                    drawHeart(ctx, s.x + 16, s.y + 16, 14, '#FB7185');
+                    drawHeart(ctx, s.x + s.w - 16, s.y + s.h - 16, 14, '#F97316');
+                });
+                drawHeart(ctx, w / 2, h - 140, 16, '#E11D48');
+            }
+            else if (id === 'bday_cupcake') {
+                drawCupcake(ctx, w / 2, h - 132, 26);
+                slots.forEach((s) => {
+                    drawSparkleStar(ctx, s.x + 12, s.y + 12, 14, '#F472B6');
+                    drawHeart(ctx, s.x + s.w - 14, s.y + s.h - 14, 12, '#FBBF24');
+                });
+            }
+            else if (id === 'bday_confetti' || id === 'bday_balloon') {
+                const palette = id === 'bday_balloon' ? ['#FBBF24', '#FDE047', '#FFFFFF'] : ['#3B82F6', '#EC4899', '#F59E0B', '#10B981'];
+                for (let i = 0; i < 45; i++) {
+                    const cx = (i * 137) % w;
+                    const cy = (i * 251) % h;
+                    // Hindari menggambar di tengah foto
+                    const insidePhoto = slots.some(s => cx > s.x + 15 && cx < s.x + s.w - 15 && cy > s.y + 15 && cy < s.y + s.h - 15);
+                    if (!insidePhoto) {
+                        ctx.fillStyle = palette[i % palette.length];
+                        ctx.save();
+                        ctx.translate(cx, cy);
+                        ctx.rotate((i * 0.7));
+                        ctx.fillRect(-5, -3, 10, 6);
+                        ctx.restore();
+                    }
+                }
+            }
+            else if (id === 'wed_ivory' || id === 'wed_sage' || id === 'wed_rose') {
+                const flowerCol = id === 'wed_rose' ? '#FB7185' : (id === 'wed_sage' ? '#34D399' : '#F59E0B');
+                slots.forEach((s) => {
+                    drawBotanicalLeaf(ctx, s.x + 10, s.y + 10, flowerCol);
+                    drawBotanicalLeaf(ctx, s.x + s.w - 10, s.y + s.h - 10, flowerCol);
+                });
+                drawHeart(ctx, w / 2, h - 140, 14, flowerCol);
+            }
+            else if (id === 'evt_grad') {
+                drawGradCap(ctx, w / 2, h - 135, 34);
+                slots.forEach((s) => {
+                    drawSparkleStar(ctx, s.x + s.w - 12, s.y + 14, 15, '#FACC15');
+                });
+            }
+            else if (id === 'evt_eid') {
+                drawKetupat(ctx, 85, h - 135, 22);
+                drawKetupat(ctx, w - 85, h - 135, 22);
+                slots.forEach((s) => {
+                    drawSparkleStar(ctx, s.x + 14, s.y + 14, 14, '#FBBF24');
+                });
+            }
+            else if (id === 'evt_neon') {
+                slots.forEach((s) => {
+                    drawY2KStar(ctx, s.x + 14, s.y + 14, 18, '#E879F9');
+                    drawY2KStar(ctx, s.x + s.w - 14, s.y + s.h - 14, 18, '#22D3EE');
+                });
+            }
+
+            ctx.restore();
+        }
+
+        // --- Helper Primitif Ilustrasi Vektor Canvas ---
+        function roundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function drawCoquetteBow(ctx, x, y, size, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            // Sayap kiri & kanan pita
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-size, -size * 0.8, -size * 1.2, size * 0.6, 0, 0);
+            ctx.bezierCurveTo(size, -size * 0.8, size * 1.2, size * 0.6, 0, 0);
+            ctx.fill();
+            // Ekor pita
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-2, 2); ctx.lineTo(-size * 0.65, size * 0.9);
+            ctx.moveTo(2, 2); ctx.lineTo(size * 0.65, size * 0.9);
+            ctx.stroke();
+            // Simpul tengah
+            ctx.fillStyle = '#FFF1F2';
+            ctx.beginPath();
+            ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPearlCluster(ctx, x, y) {
+            ctx.save();
+            const offsets = [[0, 0, 5], [-9, 4, 4], [4, 9, 4]];
+            offsets.forEach(([ox, oy, r]) => {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FBCFE8';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        function drawBearEars(ctx, cx, topY, outerColor, innerColor) {
+            ctx.save();
+            [-55, 55].forEach(dx => {
+                ctx.fillStyle = outerColor;
+                ctx.beginPath();
+                ctx.arc(cx + dx, topY - 4, 22, Math.PI, 0);
+                ctx.fill();
+                ctx.fillStyle = innerColor;
+                ctx.beginPath();
+                ctx.arc(cx + dx, topY - 4, 12, Math.PI, 0);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        function drawSparkleStar(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
+                ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.45));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawY2KStar(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, r);
+            ctx.quadraticCurveTo(0, 0, -r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -r);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawOrbitRing(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(-0.25);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, r, r * 0.28, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawCloud(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 0.55, 0, Math.PI * 2);
+            ctx.arc(x - r * 0.45, y + 4, r * 0.4, 0, Math.PI * 2);
+            ctx.arc(x + r * 0.45, y + 4, r * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCuteFlower(ctx, x, y, r, petalColor, centerColor) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = petalColor;
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * 72) * Math.PI / 180;
+                ctx.beginPath();
+                ctx.arc(Math.cos(angle) * (r * 0.55), Math.sin(angle) * (r * 0.55), r * 0.45, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.fillStyle = centerColor;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCherry(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            // Tangkai hijau
+            ctx.strokeStyle = '#15803D';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.7, r * 0.4);
+            ctx.quadraticCurveTo(0, -r * 1.4, r * 0.5, -r * 1.3);
+            ctx.moveTo(r * 0.7, r * 0.6);
+            ctx.quadraticCurveTo(r * 0.3, -r * 0.8, r * 0.5, -r * 1.3);
+            ctx.stroke();
+            // Dua buah ceri merah
+            ctx.fillStyle = '#E11D48';
+            ctx.beginPath(); ctx.arc(-r * 0.7, r * 0.5, r * 0.65, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(r * 0.7, r * 0.7, r * 0.65, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+
+        function drawStrawberry(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#F43F5E';
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.8, -r * 0.3);
+            ctx.quadraticCurveTo(0, r * 1.6, r * 0.8, -r * 0.3);
+            ctx.quadraticCurveTo(0, -r * 0.7, -r * 0.8, -r * 0.3);
+            ctx.fill();
+            // Daun
+            ctx.fillStyle = '#22C55E';
+            ctx.beginPath();
+            ctx.ellipse(0, -r * 0.45, r * 0.6, r * 0.25, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawButterfly(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            [[-1, -0.4], [1, -0.4], [-0.8, 0.5], [0.8, 0.5]].forEach(([dx, dy]) => {
+                ctx.beginPath();
+                ctx.ellipse(dx * r * 0.55, dy * r * 0.55, r * 0.5, r * 0.35, dx * 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+        function drawHeart(ctx, x, y, r, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, r * 0.3);
+            ctx.bezierCurveTo(-r, -r * 0.5, -r * 0.5, -r * 1.1, 0, -r * 0.4);
+            ctx.bezierCurveTo(r * 0.5, -r * 1.1, r, -r * 0.5, 0, r * 0.3);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCupcake(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            // Cup bawah
+            ctx.fillStyle = '#F472B6';
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.7, 0);
+            ctx.lineTo(r * 0.7, 0);
+            ctx.lineTo(r * 0.5, r * 0.9);
+            ctx.lineTo(-r * 0.5, r * 0.9);
+            ctx.closePath();
+            ctx.fill();
+            // Krim atas
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(0, -r * 0.1, r * 0.75, Math.PI, 0);
+            ctx.fill();
+            // Lilin
+            ctx.fillStyle = '#FACC15';
+            ctx.fillRect(-2, -r * 1.2, 4, r * 0.5);
+            ctx.fillStyle = '#F97316';
+            ctx.beginPath(); ctx.arc(0, -r * 1.35, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+
+        function drawBotanicalLeaf(ctx, x, y, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 12, 5, 0.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(6, -6, 10, 4, -0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawGradCap(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#EAB308';
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.5);
+            ctx.lineTo(r, 0);
+            ctx.lineTo(0, r * 0.5);
+            ctx.lineTo(-r, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#FEF08A';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(r * 0.6, 0);
+            ctx.lineTo(r * 0.8, r * 0.7);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawKetupat(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#10B981';
+            ctx.strokeStyle = '#FBBF24';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.lineTo(r * 0.8, 0);
+            ctx.lineTo(0, r);
+            ctx.lineTo(-r * 0.8, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // ==================== DOWNLOAD HD PNG ====================
+        function downloadPhotostripHD() {
+            const canvas = document.getElementById('photostrip-canvas');
+            const link = document.createElement('a');
+            const timestamp = new Date().toISOString().slice(0, 10);
+            link.download = `Celestial-Studios-${timestamp}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+            showToast('Foto HD berhasil disimpan ke galeri!', 'success');
+        }
+
+        // ==================== MONETISASI & MODE PRO ====================
+        function openProModal() {
+            document.getElementById('pro-modal').classList.remove('hidden');
+        }
+
+        function closeProModal() {
+            document.getElementById('pro-modal').classList.add('hidden');
+        }
+
+        function redeemProCode() {
+            const input = document.getElementById('pro-code-input');
+            const code = input.value.trim().toUpperCase();
+
+            if (code === 'STUDIOPRO2026') {
+                activateProState(false);
+                closeProModal();
+                showToast('Selamat! Akun Celestial PRO aktif. Semua frame terbuka & watermark dihapus!', 'success');
+            } else {
+                showToast('Kode akses tidak valid. Coba ketik: STUDIOPRO2026', 'warning');
+            }
+        }
+
+        function activateProState(silent = false) {
+            APP_STATE.isPro = true;
+            localStorage.setItem('celestial_pro_unlocked', 'true');
+
+            // Update tombol header
+            const badgeBtn = document.getElementById('btn-open-pro');
+            badgeBtn.className = 'btn-studio flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+            document.getElementById('pro-badge-text').textContent = 'PRO Aktif';
+
+            // Sembunyikan CTA upgrade di editor
+            const editorCta = document.getElementById('editor-pro-cta');
+            if (editorCta) editorCta.classList.add('hidden');
+
+            renderFrameOptions();
+            if (APP_STATE.step === 3) {
+                renderPhotostrip();
+            }
+        }
+    </script>
+</body>
+</html>
