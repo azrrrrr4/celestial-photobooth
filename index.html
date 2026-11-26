@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Celestial Studios Photobooth — Korean Aesthetic Self-Photo</title>
+    <title>Celestial Studios Photobooth — Self-Photobooth</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans, Poppins, Playfair Display, Caveat -->
@@ -75,21 +75,28 @@
         /* Animasi Pop Countdown */
         @keyframes countPop {
             0% { transform: scale(0.5); opacity: 0; }
-            40% { transform: scale(1.15); opacity: 1; }
-            80% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(0.9); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
         }
         .animate-count {
-            animation: countPop 0.95s ease-in-out forwards;
+            animation: countPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Real-time CSS Video Filters */
+        /* Real-time CSS Video Filters (14 Filter Aesthetic) */
         .filter-natural { filter: none; }
         .filter-soft { filter: brightness(1.08) contrast(0.94) saturate(1.08) blur(0.2px); }
         .filter-korean { filter: brightness(1.12) contrast(1.04) saturate(0.92) hue-rotate(-3deg); }
+        .filter-milktea { filter: brightness(1.06) contrast(0.96) saturate(0.88) sepia(0.22); }
+        .filter-peach { filter: brightness(1.07) saturate(1.16) sepia(0.16) hue-rotate(-8deg); }
+        .filter-strawberry { filter: brightness(1.08) contrast(0.98) saturate(1.22) hue-rotate(-14deg); }
         .filter-digicam { filter: contrast(1.18) saturate(1.25) brightness(1.03) sepia(0.12); }
-        .filter-peach { filter: brightness(1.07) saturate(1.15) sepia(0.18) hue-rotate(-8deg); }
+        .filter-vintage { filter: contrast(1.08) saturate(0.85) brightness(1.02) sepia(0.32); }
+        .filter-matcha { filter: brightness(1.05) contrast(0.95) saturate(0.92) hue-rotate(16deg) sepia(0.1); }
+        .filter-dreamy { filter: brightness(1.13) contrast(0.86) saturate(1.05); }
+        .filter-cyber { filter: brightness(1.04) contrast(1.14) saturate(1.12) hue-rotate(14deg); }
+        .filter-golden { filter: brightness(1.08) contrast(1.06) saturate(1.24) sepia(0.24) hue-rotate(-6deg); }
         .filter-bw { filter: grayscale(1) contrast(1.18) brightness(1.04); }
+        .filter-noir { filter: grayscale(1) contrast(1.52) brightness(0.92); }
 
         /* Gaya tombol studio */
         .btn-studio {
@@ -136,7 +143,7 @@
                     <h1 class="text-sm sm:text-base font-bold tracking-tight text-zinc-900 leading-none">
                         Celestial Studios
                     </h1>
-                    <p class="text-[11px] text-zinc-400 font-medium mt-0.5">Korean Self-Photobooth</p>
+                    <p class="text-[11px] text-zinc-400 font-medium mt-0.5">Self-Photobooth</p>
                 </div>
             </div>
 
@@ -232,19 +239,23 @@
                         <p class="text-xs text-zinc-400 max-w-xs mb-4">Izinkan browser mengakses kamera untuk mulai berfoto ala studio Korea, atau gunakan mode simulasi.</p>
                         <div class="flex flex-wrap justify-center gap-2">
                             <button onclick="initCamera()" class="px-4 py-2 rounded-xl bg-white text-zinc-900 text-xs font-semibold">Aktifkan Kamera</button>
-                            <button onclick="enableDemoMode()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-200 text-xs font-medium border border-zinc-700">Gunakan Kamera Simulasi</button>
+                            <button onclick="enableDemoMode()" class="px-4 py-2 rounded-xl bg-pink-500 text-white text-xs font-semibold">Gunakan Mode Simulasi</button>
                         </div>
                     </div>
 
-                    <!-- Kontrol Atas di Dalam Layar Kamera (Balik Kamera & Mirror) -->
-                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-20">
-                        <div class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5">
+                    <!-- Kontrol Atas di Dalam Layar Kamera (Flash, Mirror & Balik Kamera) -->
+                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-20">
+                        <div class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 shrink-0">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="live-status-text">LIVE STUDIO</span>
+                            <span id="live-status-text">LIVE</span>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <button onclick="toggleMirror()" id="btn-mirror" title="Cermin / Mirror" class="btn-studio px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 border border-white/15">
+                        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                            <button onclick="toggleFlash()" id="btn-flash" title="Lampu Kilat / Flash" class="btn-studio px-2.5 py-1.5 rounded-full bg-amber-400/90 hover:bg-amber-400 backdrop-blur-md text-zinc-950 text-[11px] font-bold flex items-center gap-1 border border-amber-200/40 shadow-sm">
+                                <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
+                                <span>Flash: ON</span>
+                            </button>
+                            <button onclick="toggleMirror()" id="btn-mirror" title="Cermin / Mirror" class="btn-studio px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1 border border-white/15">
                                 <i data-lucide="flip-horizontal" class="w-3.5 h-3.5 text-pink-300"></i>
                                 <span>Mirror: ON</span>
                             </button>
@@ -276,6 +287,20 @@
                             3
                         </div>
                         <p class="text-white/90 text-xs font-medium mt-2">Siapkan pose terbaikmu!</p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Timer Hitung Mundur -->
+                <div class="mt-3 pt-3 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-2 px-1">
+                    <span class="text-[11px] font-semibold text-zinc-600 flex items-center gap-1.5">
+                        <i data-lucide="timer" class="w-3.5 h-3.5 text-pink-500"></i>
+                        Timer Jepret
+                    </span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button onclick="selectTimer(0)" id="btn-timer-0" class="timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70">Langsung (0s)</button>
+                        <button onclick="selectTimer(3)" id="btn-timer-3" class="timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-900 text-white shadow-xs">3 Detik</button>
+                        <button onclick="selectTimer(5)" id="btn-timer-5" class="timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70">5 Detik</button>
+                        <button onclick="selectTimer(10)" id="btn-timer-10" class="timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70">10 Detik</button>
                     </div>
                 </div>
 
@@ -316,7 +341,7 @@
                         </span>
                         <span>Mulai Foto</span>
                     </button>
-                    <p class="text-[11px] text-zinc-400 mt-2 text-center">Otomatis hitung mundur 3 detik per pose</p>
+                    <p id="timer-helper-text" class="text-[11px] text-zinc-400 mt-2 text-center">Otomatis hitung mundur 3 detik per pose</p>
                 </div>
             </div>
         </section>
@@ -476,7 +501,7 @@
             </div>
 
             <!-- Daftar Keuntungan Pro -->
-            <ul class="space-y-2 text-xs text-zinc-700 mb-5">
+            <ul class="space-y-2 text-xs text-zinc-700 mb-4">
                 <li class="flex items-center gap-2">
                     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
                     <span>Buka <strong>semua frame PRO</strong> (Cute, Ultah, Pernikahan, Event)</span>
@@ -491,16 +516,21 @@
                 </li>
             </ul>
 
-            <!-- Input Kode Akses Pro -->
-            <div class="pt-3 border-t border-zinc-100">
-                <label class="text-[11px] font-bold text-zinc-700 block mb-1.5">Punya Kode Akses Pro?</label>
+            <!-- Tombol Pembayaran Utama via Mayar -->
+            <a href="https://celestialtools.myr.id/pl/akses-pro-celestial-studios-photobooth-all-frames-tanpa-watermark-custom-png" target="_blank" rel="noopener noreferrer" class="btn-studio w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:brightness-105 text-white font-bold text-xs sm:text-sm shadow-float flex items-center justify-center gap-2 mb-4">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>Beli Kode Akses Pro (Rp 25.000)</span>
+            </a>
+
+            <!-- Pemisah & Input Kode Akses Pro -->
+            <div class="pt-3 border-t border-zinc-200/80">
+                <label class="text-[11px] font-bold text-zinc-700 block mb-1.5 text-center">Sudah punya kode akses?</label>
                 <div class="flex gap-2">
-                    <input type="text" id="pro-code-input" placeholder="Masukkan kode (cth: STUDIOPRO2026)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold uppercase tracking-wider focus:outline-none focus:border-zinc-900">
-                    <button onclick="redeemProCode()" class="btn-studio px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800">
-                        Aktifkan
+                    <input type="text" id="pro-code-input" placeholder="Masukkan kode akses dari Mayar..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-semibold uppercase tracking-wider focus:outline-none focus:border-zinc-900">
+                    <button onclick="redeemProCode()" class="btn-studio px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 whitespace-nowrap">
+                        Aktifkan Pro
                     </button>
                 </div>
-                <p class="text-[10px] text-zinc-400 mt-1.5">Gunakan kode promo <span class="font-mono font-semibold text-zinc-600">STUDIOPRO2026</span> untuk membuka fitur Pro.</p>
             </div>
         </div>
     </div>
@@ -512,6 +542,8 @@
             step: 1,
             layout: 'strip4', // 'strip4' | 'strip3' | 'grid2x2'
             filter: 'natural',
+            timerSeconds: 3,
+            flashEnabled: true,
             isMirrored: true,
             facingMode: 'user',
             stream: null,
@@ -527,14 +559,22 @@
             captionText: ''
         };
 
-        // Konfigurasi Filter Kamera
+        // Konfigurasi 14 Filter Kamera Real-Time
         const FILTERS = [
             { id: 'natural', name: 'Natural', cssClass: 'filter-natural', canvasFilter: 'none', swatch: 'from-zinc-200 to-zinc-300' },
             { id: 'soft', name: 'Soft Beauty', cssClass: 'filter-soft', canvasFilter: 'brightness(1.08) contrast(0.94) saturate(1.08)', swatch: 'from-pink-100 to-rose-200' },
             { id: 'korean', name: 'Korean Studio', cssClass: 'filter-korean', canvasFilter: 'brightness(1.12) contrast(1.04) saturate(0.92) hue-rotate(-3deg)', swatch: 'from-sky-100 to-indigo-100' },
+            { id: 'milktea', name: 'Milk Tea', cssClass: 'filter-milktea', canvasFilter: 'brightness(1.06) contrast(0.96) saturate(0.88) sepia(0.22)', swatch: 'from-amber-100 to-stone-300' },
+            { id: 'peach', name: 'Peach Glow', cssClass: 'filter-peach', canvasFilter: 'brightness(1.07) saturate(1.16) sepia(0.16) hue-rotate(-8deg)', swatch: 'from-orange-100 to-pink-200' },
+            { id: 'strawberry', name: 'Strawberry Kiss', cssClass: 'filter-strawberry', canvasFilter: 'brightness(1.08) contrast(0.98) saturate(1.22) hue-rotate(-14deg)', swatch: 'from-rose-200 to-pink-400' },
             { id: 'digicam', name: 'Digicam 2000s', cssClass: 'filter-digicam', canvasFilter: 'contrast(1.18) saturate(1.25) brightness(1.03) sepia(0.12)', swatch: 'from-amber-200 to-orange-300' },
-            { id: 'peach', name: 'Warm Peach', cssClass: 'filter-peach', canvasFilter: 'brightness(1.07) saturate(1.15) sepia(0.18) hue-rotate(-8deg)', swatch: 'from-orange-100 to-pink-200' },
-            { id: 'bw', name: 'Classic B&W', cssClass: 'filter-bw', canvasFilter: 'grayscale(1) contrast(1.18) brightness(1.04)', swatch: 'from-zinc-700 to-zinc-950' }
+            { id: 'vintage', name: 'Vintage Film', cssClass: 'filter-vintage', canvasFilter: 'contrast(1.08) saturate(0.85) brightness(1.02) sepia(0.32)', swatch: 'from-yellow-200 to-amber-500' },
+            { id: 'matcha', name: 'Matcha Tone', cssClass: 'filter-matcha', canvasFilter: 'brightness(1.05) contrast(0.95) saturate(0.92) hue-rotate(16deg) sepia(0.1)', swatch: 'from-lime-100 to-emerald-300' },
+            { id: 'dreamy', name: 'Dreamy Pastel', cssClass: 'filter-dreamy', canvasFilter: 'brightness(1.13) contrast(0.86) saturate(1.05)', swatch: 'from-purple-100 to-pink-100' },
+            { id: 'cyber', name: 'Cool Cyber', cssClass: 'filter-cyber', canvasFilter: 'brightness(1.04) contrast(1.14) saturate(1.12) hue-rotate(14deg)', swatch: 'from-cyan-200 to-blue-400' },
+            { id: 'golden', name: 'Golden Hour', cssClass: 'filter-golden', canvasFilter: 'brightness(1.08) contrast(1.06) saturate(1.24) sepia(0.24) hue-rotate(-6deg)', swatch: 'from-amber-300 to-orange-400' },
+            { id: 'bw', name: 'Classic B&W', cssClass: 'filter-bw', canvasFilter: 'grayscale(1) contrast(1.18) brightness(1.04)', swatch: 'from-zinc-400 to-zinc-800' },
+            { id: 'noir', name: 'Noir Drama', cssClass: 'filter-noir', canvasFilter: 'grayscale(1) contrast(1.52) brightness(0.92)', swatch: 'from-zinc-700 to-black' }
         ];
 
         // Konfigurasi Kategori & Frame Ilustrasi
@@ -706,6 +746,71 @@
             }
         }
 
+        // ==================== KONTROL TIMER & DUAL-FLASH ====================
+        function selectTimer(seconds) {
+            if (APP_STATE.isCapturing) return;
+            APP_STATE.timerSeconds = seconds;
+
+            document.querySelectorAll('.timer-btn').forEach(btn => {
+                btn.className = 'timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70';
+            });
+
+            const activeBtn = document.getElementById(`btn-timer-${seconds}`);
+            if (activeBtn) {
+                activeBtn.className = 'timer-btn btn-studio px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-900 text-white shadow-xs';
+            }
+
+            const helper = document.getElementById('timer-helper-text');
+            if (helper) {
+                helper.textContent = seconds === 0
+                    ? 'Mode jepret instan (tanpa hitung mundur)'
+                    : `Otomatis hitung mundur ${seconds} detik per pose`;
+            }
+        }
+
+        function toggleFlash() {
+            APP_STATE.flashEnabled = !APP_STATE.flashEnabled;
+            const btn = document.getElementById('btn-flash');
+            const btnText = btn.querySelector('span');
+            if (APP_STATE.flashEnabled) {
+                btn.className = 'btn-studio px-2.5 py-1.5 rounded-full bg-amber-400/90 hover:bg-amber-400 backdrop-blur-md text-zinc-950 text-[11px] font-bold flex items-center gap-1 border border-amber-200/40 shadow-sm';
+                btnText.textContent = 'Flash: ON';
+            } else {
+                btn.className = 'btn-studio px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md text-white/80 text-[11px] font-medium flex items-center gap-1 border border-white/15';
+                btnText.textContent = 'Flash: OFF';
+            }
+        }
+
+        async function setHardwareTorch(enable) {
+            try {
+                if (!APP_STATE.stream) return false;
+                const videoTrack = APP_STATE.stream.getVideoTracks()[0];
+                if (!videoTrack || typeof videoTrack.getCapabilities !== 'function') return false;
+                const capabilities = videoTrack.getCapabilities();
+                if (capabilities && capabilities.torch) {
+                    await videoTrack.applyConstraints({ advanced: [{ torch: enable }] });
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Torch tidak didukung perangkat:', e);
+            }
+            return false;
+        }
+
+        function showFrontScreenFlash(durationMs = 350) {
+            let screenFlashEl = document.getElementById('front-screen-flash');
+            if (!screenFlashEl) {
+                screenFlashEl = document.createElement('div');
+                screenFlashEl.id = 'front-screen-flash';
+                screenFlashEl.style.cssText = 'position:fixed;inset:0;background:#FFFFFF;z-index:9999;pointer-events:none;transition:opacity 0.12s ease-out;';
+                document.body.appendChild(screenFlashEl);
+            }
+            screenFlashEl.style.opacity = '1';
+            setTimeout(() => {
+                screenFlashEl.style.opacity = '0';
+            }, durationMs);
+        }
+
         // ==================== PILIHAN LAYOUT & FILTER ====================
         function getRequiredPoseCount() {
             return APP_STATE.layout === 'strip3' ? 3 : 4;
@@ -767,6 +872,9 @@
         // ==================== THUMBNAIL SEMENTARA ====================
         function renderThumbnailSlots() {
             const container = document.getElementById('temp-thumbnails');
+            const retakeBtn = document.getElementById('btn-retake-session');
+            if (!container) return;
+
             const total = getRequiredPoseCount();
             container.className = `grid ${total === 3 ? 'grid-cols-3' : 'grid-cols-4'} gap-2`;
             container.innerHTML = '';
@@ -775,26 +883,28 @@
                 const photo = APP_STATE.capturedPhotos[i];
                 const slot = document.createElement('div');
                 slot.className = 'aspect-[4/3] rounded-xl bg-zinc-100 border border-zinc-200/80 overflow-hidden flex items-center justify-center relative';
+
                 if (photo) {
                     slot.innerHTML = `
-                        <img src="${photo.src}" class="w-full h-full object-cover" alt="Pose ${i + 1}">
-                        <span class="absolute bottom-1 right-1 px-1.5 py-0.2 bg-black/60 text-white text-[9px] rounded font-bold">#${i + 1}</span>
+                        <img src="${photo.src}" alt="Pose ${i + 1}" class="w-full h-full object-cover">
+                        <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">#${i + 1}</span>
                     `;
                 } else {
-                    slot.innerHTML = `<span class="text-[11px] font-semibold text-zinc-400">Pose ${i + 1}</span>`;
+                    slot.innerHTML = `<span class="text-[11px] font-semibold text-zinc-400">${i + 1}</span>`;
                 }
                 container.appendChild(slot);
             }
 
-            const retakeBtn = document.getElementById('btn-retake-session');
-            if (APP_STATE.capturedPhotos.length > 0 && !APP_STATE.isCapturing) {
-                retakeBtn.classList.remove('hidden');
-            } else {
-                retakeBtn.classList.add('hidden');
+            if (retakeBtn) {
+                if (APP_STATE.capturedPhotos.length > 0) {
+                    retakeBtn.classList.remove('hidden');
+                } else {
+                    retakeBtn.classList.add('hidden');
+                }
             }
         }
 
-        // ==================== PROSES JEPRET OTOMATIS (3-2-1) ====================
+        // ==================== PROSES JEPRET OTOMATIS ====================
         async function startPhotoSession() {
             if (APP_STATE.isCapturing) return;
 
@@ -813,36 +923,64 @@
             const numEl = document.getElementById('countdown-number');
             const labelEl = document.getElementById('countdown-pose-label');
 
-            overlay.classList.remove('hidden');
+            // Cek apakah menggunakan torch LED hardware untuk kamera belakang
+            let usingHardwareTorch = false;
+            if (APP_STATE.flashEnabled && APP_STATE.facingMode === 'environment') {
+                usingHardwareTorch = await setHardwareTorch(true);
+            }
 
-            for (let pose = 1; pose <= totalPoses; pose++) {
-                if (!APP_STATE.isCapturing) break; // Jika dibatalkan
+            if (APP_STATE.timerSeconds > 0) {
+                overlay.classList.remove('hidden');
+            }
 
-                labelEl.textContent = `Pose ${pose} dari ${totalPoses}`;
+            try {
+                for (let pose = 1; pose <= totalPoses; pose++) {
+                    if (!APP_STATE.isCapturing) break; // Jika dibatalkan
 
-                // Hitung mundur 3 detik
-                for (let sec = 3; sec >= 1; sec--) {
+                    labelEl.textContent = `Pose ${pose} dari ${totalPoses}`;
+
+                    // Hitung mundur sesuai pilihan timer (0s, 3s, 5s, 10s)
+                    if (APP_STATE.timerSeconds > 0) {
+                        for (let sec = APP_STATE.timerSeconds; sec >= 1; sec--) {
+                            if (!APP_STATE.isCapturing) break;
+                            numEl.textContent = sec;
+                            numEl.classList.remove('animate-count');
+                            void numEl.offsetWidth; // trigger reflow
+                            numEl.classList.add('animate-count');
+                            playSound('beep');
+                            await sleep(950);
+                        }
+                    } else {
+                        // Jeda singkat antar pose saat mode Langsung (0s)
+                        await sleep(250);
+                    }
+
                     if (!APP_STATE.isCapturing) break;
-                    numEl.textContent = sec;
-                    numEl.classList.remove('animate-count');
-                    void numEl.offsetWidth; // trigger reflow
-                    numEl.classList.add('animate-count');
-                    playSound('beep');
-                    await sleep(950);
+
+                    // Dual-Flash Logic: Kamera Depan / Fallback menggunakan Screen Flash #FFFFFF 350ms
+                    if (APP_STATE.flashEnabled) {
+                        if (APP_STATE.facingMode === 'user' || !usingHardwareTorch) {
+                            showFrontScreenFlash(350);
+                            await sleep(110); // Beri jeda 110ms agar cahaya layar menerangi wajah saat kamera menangkap frame
+                        }
+                    }
+
+                    // Efek shutter & suara
+                    triggerFlashEffect();
+                    playSound('shutter');
+
+                    const imgObj = await captureSingleFrame(pose);
+                    APP_STATE.capturedPhotos.push(imgObj);
+                    renderThumbnailSlots();
+
+                    if (pose < totalPoses) {
+                        await sleep(650);
+                    }
                 }
-
-                if (!APP_STATE.isCapturing) break;
-
-                // Efek kilatan layar & shutter
-                triggerFlashEffect();
-                playSound('shutter');
-
-                const imgObj = await captureSingleFrame(pose);
-                APP_STATE.capturedPhotos.push(imgObj);
-                renderThumbnailSlots();
-
-                if (pose < totalPoses) {
-                    await sleep(650);
+            } finally {
+                // Pastikan lampu torch kamera belakang dimatikan setelah sesi jepret selesai
+                if (usingHardwareTorch) {
+                    await setHardwareTorch(false);
                 }
             }
 
@@ -860,6 +998,7 @@
         function resetCaptureSession() {
             APP_STATE.isCapturing = false;
             APP_STATE.capturedPhotos = [];
+            setHardwareTorch(false);
             document.getElementById('countdown-overlay').classList.add('hidden');
             renderThumbnailSlots();
             updateStepIndicator(1);
@@ -1993,7 +2132,7 @@
                 closeProModal();
                 showToast('Selamat! Akun Celestial PRO aktif. Semua frame terbuka & watermark dihapus!', 'success');
             } else {
-                showToast('Kode akses tidak valid. Coba ketik: STUDIOPRO2026', 'warning');
+                showToast('Kode akses tidak valid. Silakan periksa kembali kode dari Mayar.', 'warning');
             }
         }
 
